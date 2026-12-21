@@ -1,0 +1,11 @@
+C:\Users\KCT\OneDrive\Desktop\C#WORK\C# Work-IN-Class\SQL Command Bulider\obj\Debug\SQL Command Bulider.csproj.AssemblyReference.cache
+C:\Users\KCT\OneDrive\Desktop\C#WORK\C# Work-IN-Class\SQL Command Bulider\obj\Debug\SQL_Command_Bulider.Form1.resources
+C:\Users\KCT\OneDrive\Desktop\C#WORK\C# Work-IN-Class\SQL Command Bulider\obj\Debug\SQL_Command_Bulider.Properties.Resources.resources
+C:\Users\KCT\OneDrive\Desktop\C#WORK\C# Work-IN-Class\SQL Command Bulider\obj\Debug\SQL Command Bulider.csproj.GenerateResource.cache
+C:\Users\KCT\OneDrive\Desktop\C#WORK\C# Work-IN-Class\SQL Command Bulider\obj\Debug\SQL Command Bulider.csproj.CoreCompileInputs.cache
+C:\Users\KCT\OneDrive\Desktop\C#WORK\C# Work-IN-Class\SQL Command Bulider\bin\Debug\SQL Command Bulider.exe.config
+C:\Users\KCT\OneDrive\Desktop\C#WORK\C# Work-IN-Class\SQL Command Bulider\bin\Debug\SQL Command Bulider.exe
+C:\Users\KCT\OneDrive\Desktop\C#WORK\C# Work-IN-Class\SQL Command Bulider\bin\Debug\SQL Command Bulider.pdb
+C:\Users\KCT\OneDrive\Desktop\C#WORK\C# Work-IN-Class\SQL Command Bulider\obj\Debug\SQL Command Bulider.exe
+C:\Users\KCT\OneDrive\Desktop\C#WORK\C# Work-IN-Class\SQL Command Bulider\obj\Debug\SQL Command Bulider.pdb
+C:\Users\KCT\OneDrive\Desktop\C#WORK\C# Work-IN-Class\SQL Command Bulider\obj\Debug\SQL Command Bulider.exe.config
