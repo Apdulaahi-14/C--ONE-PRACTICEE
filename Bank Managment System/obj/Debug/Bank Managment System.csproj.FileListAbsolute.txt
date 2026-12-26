@@ -1,0 +1,11 @@
+C:\Users\KCT\OneDrive\Desktop\C#WORK\C# Work-IN-Class\Bank Managment System\bin\Debug\Bank Managment System.exe.config
+C:\Users\KCT\OneDrive\Desktop\C#WORK\C# Work-IN-Class\Bank Managment System\bin\Debug\Bank Managment System.exe
+C:\Users\KCT\OneDrive\Desktop\C#WORK\C# Work-IN-Class\Bank Managment System\bin\Debug\Bank Managment System.pdb
+C:\Users\KCT\OneDrive\Desktop\C#WORK\C# Work-IN-Class\Bank Managment System\obj\Debug\Bank Managment System.csproj.AssemblyReference.cache
+C:\Users\KCT\OneDrive\Desktop\C#WORK\C# Work-IN-Class\Bank Managment System\obj\Debug\Bank_Managment_System.Form1.resources
+C:\Users\KCT\OneDrive\Desktop\C#WORK\C# Work-IN-Class\Bank Managment System\obj\Debug\Bank_Managment_System.Properties.Resources.resources
+C:\Users\KCT\OneDrive\Desktop\C#WORK\C# Work-IN-Class\Bank Managment System\obj\Debug\Bank Managment System.csproj.GenerateResource.cache
+C:\Users\KCT\OneDrive\Desktop\C#WORK\C# Work-IN-Class\Bank Managment System\obj\Debug\Bank Managment System.csproj.CoreCompileInputs.cache
+C:\Users\KCT\OneDrive\Desktop\C#WORK\C# Work-IN-Class\Bank Managment System\obj\Debug\Bank Managment System.exe
+C:\Users\KCT\OneDrive\Desktop\C#WORK\C# Work-IN-Class\Bank Managment System\obj\Debug\Bank Managment System.pdb
+C:\Users\KCT\OneDrive\Desktop\C#WORK\C# Work-IN-Class\Bank Managment System\obj\Debug\Bank Managment System.exe.config
