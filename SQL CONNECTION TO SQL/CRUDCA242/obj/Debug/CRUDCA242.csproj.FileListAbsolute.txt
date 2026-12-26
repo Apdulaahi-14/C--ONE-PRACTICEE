@@ -1,0 +1,11 @@
+C:\Users\KCT\OneDrive\Desktop\C#WORK\C# Work-IN-Class\CRUDCA242\bin\Debug\CRUDCA242.exe.config
+C:\Users\KCT\OneDrive\Desktop\C#WORK\C# Work-IN-Class\CRUDCA242\bin\Debug\CRUDCA242.exe
+C:\Users\KCT\OneDrive\Desktop\C#WORK\C# Work-IN-Class\CRUDCA242\bin\Debug\CRUDCA242.pdb
+C:\Users\KCT\OneDrive\Desktop\C#WORK\C# Work-IN-Class\CRUDCA242\obj\Debug\CRUDCA242.csproj.AssemblyReference.cache
+C:\Users\KCT\OneDrive\Desktop\C#WORK\C# Work-IN-Class\CRUDCA242\obj\Debug\CRUDCA242.Form1.resources
+C:\Users\KCT\OneDrive\Desktop\C#WORK\C# Work-IN-Class\CRUDCA242\obj\Debug\CRUDCA242.Properties.Resources.resources
+C:\Users\KCT\OneDrive\Desktop\C#WORK\C# Work-IN-Class\CRUDCA242\obj\Debug\CRUDCA242.csproj.GenerateResource.cache
+C:\Users\KCT\OneDrive\Desktop\C#WORK\C# Work-IN-Class\CRUDCA242\obj\Debug\CRUDCA242.csproj.CoreCompileInputs.cache
+C:\Users\KCT\OneDrive\Desktop\C#WORK\C# Work-IN-Class\CRUDCA242\obj\Debug\CRUDCA242.exe
+C:\Users\KCT\OneDrive\Desktop\C#WORK\C# Work-IN-Class\CRUDCA242\obj\Debug\CRUDCA242.pdb
+C:\Users\KCT\OneDrive\Desktop\C#WORK\C# Work-IN-Class\CRUDCA242\obj\Debug\CRUDCA242.exe.config
