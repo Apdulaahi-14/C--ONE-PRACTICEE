@@ -9,21 +9,8 @@ A C# Windows Forms application that reads, inserts, updates and deletes student 
 - **Update:** changes the FullName, Age and Mobile of the student with the given ID.
 - **Delete:** removes a student by ID after a Yes/No confirmation, then clears the text boxes.
 
-CREATE DATABASE UniverDB;
-GO
+## Database
 
-USE UniverDB;
-GO
-
-CREATE TABLE Arday (
-    ID       INT PRIMARY KEY,
-    FullName NVARCHAR(100),
-    Age      INT,
-    Mobile   VARCHAR(15)
-);
-```
-
-Keep the columns in this order, because the insert query does not list column names.
 
 
 ## How to Use
@@ -31,28 +18,29 @@ Keep the columns in this order, because the insert query does not list column na
 | Action | Steps |
 |---|---|
 | Read | Click **Read**. |
-| Insert | Fill in all four boxes, then click **Inesrt**. |
+| Insert | Fill in all four boxes, then click **Insert**. |
 | Update | Type the ID and the new details, then click **Update**. |
 | Delete | Type the ID, click **Delete**, then choose **Yes**. |
 
-After inserting, updating or deleting, click **Read** to refresh the table.
+The table refreshes by itself after you insert, update or delete.
 
 ## Screenshots
 
 ### Reading Data
-![Reading data](screenshots/Reading_Data.png)
+![Reading data](Screenshoots/Reading%20Data.png)
 
 ### Inserting Data
-![Inserting data](screenshots/Inserting_Data.png)
+![Inserting data](Screenshoots/Inserting%20Data.png)
 
 ### Updating Data
-![Updating data](screenshots/Updating_Data.png)
+![Updating data](Screenshoots/Updating%20Data.png)
 
 ### After Updating
-![After updating](screenshots/After_Updated_Data.png)
+![After updating](Screenshoots/After%20Updated%20Data.png)
 
 ### Deleting Data
-![Deleting data](screenshots/Deleting_Data.png)
+![Deleting data](Screenshoots/Deleting%20Data.png)
 
 ### After Deleting
-![After deleting](screenshots/After_Data_Deleted.png)
+![After deleting](Screenshoots/After%20Data%20Deleted.png)
+

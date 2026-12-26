@@ -58,6 +58,13 @@ namespace CRUDCA242
         {
             try
             {
+                int id, age;
+                if (!int.TryParse(txtId.Text, out id) || !int.TryParse(txtAge.Text, out age)
+                    || txtFullName.Text.Trim() == "" || txtMobile.Text.Trim() == "")
+                {
+                    MessageBox.Show("Fill in all boxes correctly");
+                    return;
+                }
                 con.Open();
                 String sql = "Insert into Arday Values(@ID,@Name,@Age,@mobile )";
                 SqlCommand cmd = new SqlCommand(sql, con);
@@ -67,19 +74,26 @@ namespace CRUDCA242
                 cmd.Parameters.AddWithValue("@mobile", txtMobile.Text);
                 cmd.ExecuteNonQuery();
                 MessageBox.Show("The Data Was Inserted");
-               con.Close();
 
             }
             catch(Exception ex)
             {
                 MessageBox.Show(ex.Message);
             }
+            con.Close();
         }
 
         private void bntUpdate_Click(object sender, EventArgs e)
         {
             try
             {
+                int id, age;
+                if (!int.TryParse(txtId.Text, out id) || !int.TryParse(txtAge.Text, out age)
+                    || txtFullName.Text.Trim() == "" || txtMobile.Text.Trim() == "")
+                {
+                    MessageBox.Show("Fill in all boxes correctly");
+                    return;
+                }
                 con.Open();
                 
                 string query = "Update Arday  set FullName=@fullName,Mobile=@mobile,Age=@age  WHERE ID=@id";
@@ -96,25 +110,37 @@ namespace CRUDCA242
             {
                 MessageBox.Show(ex.Message);
             }
+            con.Close();
             }
 
         private void btnDelete_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Delete this record?", "Confirm", MessageBoxButtons.YesNo) == DialogResult.Yes)
+            try
             {
-                SqlCommand cmd = new SqlCommand("DELETE FROM Arday WHERE ID=@id", con);
-                cmd.Parameters.AddWithValue("@id", txtId.Text);
+                if (MessageBox.Show("Delete this record?", "Confirm", MessageBoxButtons.YesNo) == DialogResult.Yes)
+                {
+                    SqlCommand cmd = new SqlCommand("DELETE FROM Arday WHERE ID=@id", con);
+                    cmd.Parameters.AddWithValue("@id", txtId.Text);
 
-                con.Open();
-                cmd.ExecuteNonQuery();
-                con.Close();
-
-                MessageBox.Show("Deleted Successfully");
-                txtId.Clear();
-                txtFullName.Clear();
-                txtAge.Clear();
-                txtMobile.Clear();
+                    con.Open();
+                    int rows = cmd.ExecuteNonQuery();
+                
+                    if (rows > 0)
+                    {
+                        MessageBox.Show("The Data Was Deleted");
+                    }
+                    else
+                    {
+                        MessageBox.Show("ID not found");
+                    }
+                    con.Close();
+                }
             }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+
         }
     }
 }

@@ -162,7 +162,7 @@
             this.btnInsert.Name = "btnInsert";
             this.btnInsert.Size = new System.Drawing.Size(164, 60);
             this.btnInsert.TabIndex = 23;
-            this.btnInsert.Text = "Inesrt";
+            this.btnInsert.Text = "Insert";
             this.btnInsert.UseVisualStyleBackColor = false;
             this.btnInsert.Click += new System.EventHandler(this.btnInsert_Click);
             // 
