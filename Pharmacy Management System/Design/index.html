@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PharmaCare — Pharmacy Management System</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- ══════════════════════ ICON SPRITE ══════════════════════ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="i-grid"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></g>
+    <g id="i-pill"><rect x="2.5" y="8.4" width="19" height="7.2" rx="3.6" transform="rotate(-45 12 12)"/><path d="M9.2 9.2l5.6 5.6"/></g>
+    <g id="i-cart"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3h2.2l2.4 11.2h11.3l2.1-8.2H6.2"/></g>
+    <g id="i-truck"><path d="M2.5 6.5h10.5v10H2.5z"/><path d="M13 10h4.2l3.3 3.2v3.3H13z"/><circle cx="7" cy="18.5" r="1.6"/><circle cx="17" cy="18.5" r="1.6"/></g>
+    <g id="i-users"><circle cx="9" cy="8" r="3.4"/><path d="M2.8 20c0-3.4 2.8-5.6 6.2-5.6s6.2 2.2 6.2 5.6"/><path d="M16.2 5.4a3.4 3.4 0 0 1 0 6.4"/><path d="M17.6 14.8c2.2.6 3.6 2.3 3.6 4.6"/></g>
+    <g id="i-chart"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></g>
+    <g id="i-settings"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v2.4M12 18.6V21M4.2 7.5l2 1.2M17.8 15.3l2 1.2M4.2 16.5l2-1.2M17.8 8.7l2-1.2"/></g>
+    <g id="i-search"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.4 15.4L21 21"/></g>
+    <g id="i-bell"><path d="M6 9a6 6 0 1 1 12 0c0 4 1.6 5.4 1.6 5.4H4.4S6 13 6 9Z"/><path d="M10 18.2a2.2 2.2 0 0 0 4 0"/></g>
+    <g id="i-plus"><path d="M12 5v14M5 12h14"/></g>
+    <g id="i-chevron"><path d="M6 9l6 6 6-6"/></g>
+    <g id="i-download"><path d="M12 3v11"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M4 20h16"/></g>
+    <g id="i-close"><path d="M6 6l12 12M18 6L6 18"/></g>
+    <g id="i-check"><path d="M4.5 12.5l5 5L20 7"/></g>
+    <g id="i-alert"><path d="M12 3.6 21 19.4H3L12 3.6Z"/><path d="M12 9.4v4.4M12 16.4v.6"/></g>
+    <g id="i-up"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></g>
+    <g id="i-down"><path d="M12 5v14"/><path d="M6 13l6 6 6-6"/></g>
+    <g id="i-calendar"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3.5V6M16 3.5V6"/></g>
+    <g id="i-card"><rect x="2.5" y="5" width="19" height="14" rx="2.6"/><path d="M2.5 10h19"/></g>
+    <g id="i-cash"><rect x="2.5" y="6" width="19" height="12" rx="2.4"/><circle cx="12" cy="12" r="2.6"/><path d="M6 12h.01M18 12h.01"/></g>
+    <g id="i-phone"><path d="M7 3.5h3l1.6 4-2 1.4a11 11 0 0 0 5.5 5.5l1.4-2 4 1.6v3A2 2 0 0 1 18.5 20C10 19.4 4.6 14 4 5.5A2 2 0 0 1 6 3.5Z"/></g>
+    <g id="i-box"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></g>
+    <g id="i-clock"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3.2 2"/></g>
+    <g id="i-logout"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 8l4 4-4 4M20 12H9"/></g>
+    <g id="i-moon"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></g>
+    <g id="i-edit"><path d="M4 20h4L20 8l-4-4L4 16z"/></g>
+    <g id="i-print"><path d="M7 8V3.5h10V8"/><rect x="3.5" y="8" width="17" height="8" rx="2"/><path d="M7 14h10v6.5H7z"/></g>
+    <g id="i-shield"><path d="M12 3 20 6v5.5c0 4.6-3.2 7.9-8 9.5-4.8-1.6-8-4.9-8-9.5V6l8-3Z"/><path d="M8.6 12l2.4 2.4 4.4-4.4"/></g>
+  </defs>
+</svg>
+
+<!-- ══════════════════════ LOGIN ══════════════════════ -->
+<div class="login" id="loginScreen">
+  <div class="login__art">
+    <div class="login__brand">
+      <span class="logo-mark logo-mark--light"><svg viewBox="0 0 24 24"><use href="#i-pill"/></svg></span>
+      <div>
+        <strong>PharmaCare</strong>
+        <span>Pharmacy Management System</span>
+      </div>
+    </div>
+
+    <div class="login__art-copy">
+      <h1>Run your pharmacy<br>with total clarity.</h1>
+      <p>Inventory, prescriptions, point of sale and supplier accounts — together in one calm, reliable workspace.</p>
+      <ul class="login__features">
+        <li><svg viewBox="0 0 24 24"><use href="#i-box"/></svg> Batch &amp; expiry tracking</li>
+        <li><svg viewBox="0 0 24 24"><use href="#i-cart"/></svg> Fast counter checkout</li>
+        <li><svg viewBox="0 0 24 24"><use href="#i-chart"/></svg> Daily sales reporting</li>
+      </ul>
+    </div>
+
+    <div class="login__art-foot">
+      <svg viewBox="0 0 24 24"><use href="#i-shield"/></svg>
+      <span>Role-based access · Audit-ready records</span>
+    </div>
+
+    <div class="blob blob--1"></div>
+    <div class="blob blob--2"></div>
+    <div class="cross-grid"></div>
+  </div>
+
+  <div class="login__panel">
+    <form class="login__card" id="loginForm">
+      <span class="logo-mark logo-mark--brand"><svg viewBox="0 0 24 24"><use href="#i-pill"/></svg></span>
+      <h2>Welcome back</h2>
+      <p class="login__sub">Sign in to continue to your pharmacy dashboard.</p>
+
+      <label class="field">
+        <span>Username</span>
+        <input type="text" value="admin" autocomplete="username" />
+      </label>
+
+      <label class="field">
+        <span>Password</span>
+        <input type="password" value="pharmacy123" autocomplete="current-password" />
+      </label>
+
+      <div class="login__row">
+        <label class="check"><input type="checkbox" checked /> <span>Remember me</span></label>
+        <a href="#" class="link">Forgot password?</a>
+      </div>
+
+      <button class="btn btn--primary btn--block btn--lg" type="submit">Sign in</button>
+
+      <p class="login__demo">Demo account &mdash; <b>admin</b> / <b>pharmacy123</b></p>
+      <p class="login__legal">© 2026 PharmaCare · Mogadishu, Somalia</p>
+    </form>
+  </div>
+</div>
+
+<!-- ══════════════════════ APP SHELL ══════════════════════ -->
+<div class="app is-hidden" id="app">
+
+  <!-- ─────────── SIDEBAR ─────────── -->
+  <aside class="sidebar">
+    <div class="sidebar__brand">
+      <span class="logo-mark logo-mark--light"><svg viewBox="0 0 24 24"><use href="#i-pill"/></svg></span>
+      <div class="sidebar__brand-text">
+        <strong>PharmaCare</strong>
+        <span>Pharmacy Suite</span>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <p class="nav__label">Workspace</p>
+      <button class="nav__item is-active" data-screen="dashboard">
+        <svg viewBox="0 0 24 24"><use href="#i-grid"/></svg><span>Dashboard</span>
+      </button>
+      <button class="nav__item" data-screen="inventory">
+        <svg viewBox="0 0 24 24"><use href="#i-pill"/></svg><span>Medicines</span><em class="nav__badge">6</em>
+      </button>
+      <button class="nav__item" data-screen="pos">
+        <svg viewBox="0 0 24 24"><use href="#i-cart"/></svg><span>Point of Sale</span>
+      </button>
+      <button class="nav__item" data-screen="suppliers">
+        <svg viewBox="0 0 24 24"><use href="#i-truck"/></svg><span>Suppliers</span>
+      </button>
+      <button class="nav__item" data-screen="customers">
+        <svg viewBox="0 0 24 24"><use href="#i-users"/></svg><span>Customers</span>
+      </button>
+      <button class="nav__item" data-screen="reports">
+        <svg viewBox="0 0 24 24"><use href="#i-chart"/></svg><span>Reports</span>
+      </button>
+      <p class="nav__label">System</p>
+      <button class="nav__item" data-screen="settings">
+        <svg viewBox="0 0 24 24"><use href="#i-settings"/></svg><span>Settings</span>
+      </button>
+    </nav>
+
+    <div class="sidebar__foot">
+      <div class="stock-card">
+        <div class="stock-card__head">
+          <svg viewBox="0 0 24 24"><use href="#i-alert"/></svg>
+          <span>Stock alerts</span>
+        </div>
+        <p><b>6</b> medicines are below reorder level and <b>4</b> batches expire within 60 days.</p>
+        <button class="btn btn--ghost btn--sm" data-screen="inventory">Review inventory</button>
+      </div>
+      <button class="sidebar__user" id="logoutBtn">
+        <span class="avatar avatar--sm">AH</span>
+        <span class="sidebar__user-text"><strong>Abdi Hassan</strong><small>Pharmacist · Admin</small></span>
+        <svg viewBox="0 0 24 24"><use href="#i-logout"/></svg>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ─────────── MAIN ─────────── -->
+  <div class="main">
+    <header class="topbar">
+      <div>
+        <p class="topbar__eyebrow" id="pageEyebrow">Overview</p>
+        <h1 class="topbar__title" id="pageTitle">Dashboard</h1>
+      </div>
+
+      <div class="topbar__tools">
+        <label class="search">
+          <svg viewBox="0 0 24 24"><use href="#i-search"/></svg>
+          <input type="search" placeholder="Search medicines, customers, invoices…" id="globalSearch" />
+          <kbd>⌘K</kbd>
+        </label>
+        <button class="icon-btn" title="Print report"><svg viewBox="0 0 24 24"><use href="#i-print"/></svg></button>
+        <button class="icon-btn icon-btn--dot" title="Notifications"><svg viewBox="0 0 24 24"><use href="#i-bell"/></svg></button>
+        <div class="topbar__divider"></div>
+        <div class="topbar__date"><svg viewBox="0 0 24 24"><use href="#i-calendar"/></svg> Mon, 29 Dec 2026</div>
+        <button class="btn btn--primary" data-screen="pos"><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg> New sale</button>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <!-- ══════ DASHBOARD ══════ -->
+      <section class="screen is-active" id="screen-dashboard">
+        <div class="kpis">
+          <article class="kpi">
+            <div class="kpi__icon kpi__icon--teal"><svg viewBox="0 0 24 24"><use href="#i-cash"/></svg></div>
+            <div class="kpi__body">
+              <p>Today's sales</p>
+              <h2>$1,284<span class="cents">.50</span></h2>
+              <span class="trend trend--up"><svg viewBox="0 0 24 24"><use href="#i-up"/></svg> 12.4%</span>
+              <span class="kpi__hint">vs. yesterday</span>
+            </div>
+          </article>
+          <article class="kpi">
+            <div class="kpi__icon kpi__icon--blue"><svg viewBox="0 0 24 24"><use href="#i-cart"/></svg></div>
+            <div class="kpi__body">
+              <p>Transactions</p>
+              <h2>86</h2>
+              <span class="trend trend--up"><svg viewBox="0 0 24 24"><use href="#i-up"/></svg> 6.1%</span>
+              <span class="kpi__hint">18 pending invoices</span>
+            </div>
+          </article>
+          <article class="kpi">
+            <div class="kpi__icon kpi__icon--amber"><svg viewBox="0 0 24 24"><use href="#i-alert"/></svg></div>
+            <div class="kpi__body">
+              <p>Low stock</p>
+              <h2>6</h2>
+              <span class="trend trend--down"><svg viewBox="0 0 24 24"><use href="#i-down"/></svg> 2 new</span>
+              <span class="kpi__hint">needs reorder</span>
+            </div>
+          </article>
+          <article class="kpi">
+            <div class="kpi__icon kpi__icon--violet"><svg viewBox="0 0 24 24"><use href="#i-clock"/></svg></div>
+            <div class="kpi__body">
+              <p>Expiring soon</p>
+              <h2>4</h2>
+              <span class="trend trend--flat">60 days</span>
+              <span class="kpi__hint">$312 at risk</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="grid grid--2-1">
+          <article class="card">
+            <div class="card__head">
+              <div>
+                <h3>Revenue overview</h3>
+                <p>Sales performance for the last 7 days</p>
+              </div>
+              <div class="segmented">
+                <button class="is-active">Week</button>
+                <button>Month</button>
+                <button>Year</button>
+              </div>
+            </div>
+            <div class="chart">
+              <svg viewBox="0 0 620 220" preserveAspectRatio="none" class="chart__svg" id="revenueChart"></svg>
+            </div>
+            <div class="card__foot">
+              <div class="legend"><i class="dot dot--teal"></i> Sales <i class="dot dot--blue"></i> Purchases</div>
+              <p class="card__foot-note">Best day: <b>Saturday · $1,612.00</b></p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card__head">
+              <div><h3>Stock health</h3><p>908 units on hand</p></div>
+            </div>
+            <div class="donut-wrap">
+              <svg viewBox="0 0 140 140" class="donut" id="stockDonut"></svg>
+              <div class="donut__center">
+                <strong>1,240</strong>
+                <span>SKUs</span>
+              </div>
+            </div>
+            <ul class="legend-list">
+              <li><i class="dot dot--teal"></i> Healthy <b>1,062</b></li>
+              <li><i class="dot dot--amber"></i> Low stock <b>6</b></li>
+              <li><i class="dot dot--violet"></i> Expiring <b>4</b></li>
+              <li><i class="dot dot--rose"></i> Out of stock <b>3</b></li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="grid grid--3-2">
+          <article class="card">
+            <div class="card__head">
+              <div><h3>Recent sales</h3><p>Live from the counter</p></div>
+              <button class="link-btn" data-screen="reports">View all</button>
+            </div>
+            <table class="table table--compact">
+              <thead><tr><th>Invoice</th><th>Customer</th><th>Items</th><th>Payment</th><th class="ta-r">Amount</th></tr></thead>
+              <tbody>
+                <tr><td><b>INV-2091</b></td><td>Amina Yusuf</td><td>3</td><td><span class="chip">Cash</span></td><td class="ta-r">$24.50</td></tr>
+                <tr><td><b>INV-2090</b></td><td>Walk-in</td><td>1</td><td><span class="chip chip--blue">EVC</span></td><td class="ta-r">$6.00</td></tr>
+                <tr><td><b>INV-2089</b></td><td>Mohamed Ali</td><td>5</td><td><span class="chip chip--blue">Card</span></td><td class="ta-r">$58.20</td></tr>
+                <tr><td><b>INV-2088</b></td><td>Hodan Farah</td><td>2</td><td><span class="chip">Cash</span></td><td class="ta-r">$12.80</td></tr>
+                <tr><td><b>INV-2087</b></td><td>Walk-in</td><td>4</td><td><span class="chip chip--blue">EVC</span></td><td class="ta-r">$31.40</td></tr>
+              </tbody>
+            </table>
+          </article>
+
+          <article class="card">
+            <div class="card__head">
+              <div><h3>Reorder list</h3><p>Below reorder level</p></div>
+              <span class="badge badge--warn">6 items</span>
+            </div>
+            <ul class="alert-list">
+              <li>
+                <span class="alert-list__name">Amoxicillin 500mg</span>
+                <span class="alert-list__meta">12 capsules left</span>
+                <span class="badge badge--danger">Critical</span>
+              </li>
+              <li>
+                <span class="alert-list__name">Insulin Glargine</span>
+                <span class="alert-list__meta">4 vials left</span>
+                <span class="badge badge--danger">Critical</span>
+              </li>
+              <li>
+                <span class="alert-list__name">Salbutamol Inhaler</span>
+                <span class="alert-list__meta">8 units left</span>
+                <span class="badge badge--warn">Low</span>
+              </li>
+              <li>
+                <span class="alert-list__name">Artemether/Lumefantrine</span>
+                <span class="alert-list__meta">15 packs left</span>
+                <span class="badge badge--warn">Low</span>
+              </li>
+              <li>
+                <span class="alert-list__name">Oral Rehydration Salts</span>
+                <span class="alert-list__meta">10 sachets left</span>
+                <span class="badge badge--warn">Low</span>
+              </li>
+            </ul>
+            <button class="btn btn--soft btn--block" data-screen="suppliers">Create purchase order</button>
+          </article>
+        </div>
+      </section>
+
+      <!-- ══════ INVENTORY ══════ -->
+      <section class="screen" id="screen-inventory">
+        <div class="stat-strip">
+          <div class="stat-strip__item"><span>Total medicines</span><strong>1,240</strong></div>
+          <div class="stat-strip__item"><span>Stock value</span><strong>$24,880</strong></div>
+          <div class="stat-strip__item"><span>Low stock</span><strong class="txt-amber">6</strong></div>
+          <div class="stat-strip__item"><span>Expiring in 60 days</span><strong class="txt-violet">4</strong></div>
+          <div class="stat-strip__item"><span>Out of stock</span><strong class="txt-rose">3</strong></div>
+        </div>
+
+        <article class="card">
+          <div class="toolbar">
+            <label class="search search--grow">
+              <svg viewBox="0 0 24 24"><use href="#i-search"/></svg>
+              <input type="search" id="inventorySearch" placeholder="Search by name, generic or batch no…" />
+            </label>
+            <select class="select" id="categoryFilter">
+              <option value="all">All categories</option>
+              <option>Antibiotics</option>
+              <option>Analgesics</option>
+              <option>Antidiabetics</option>
+              <option>Antimalarials</option>
+              <option>Respiratory</option>
+              <option>Vitamins</option>
+            </select>
+            <select class="select" id="statusFilter">
+              <option value="all">All status</option>
+              <option value="in">In stock</option>
+              <option value="low">Low stock</option>
+              <option value="out">Out of stock</option>
+              <option value="expiring">Expiring soon</option>
+            </select>
+            <button class="btn btn--outline"><svg viewBox="0 0 24 24"><use href="#i-download"/></svg> Export</button>
+            <button class="btn btn--primary" id="openAddMedicine"><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg> Add medicine</button>
+          </div>
+
+          <table class="table" id="medicineTable">
+            <thead>
+              <tr>
+                <th>Medicine</th><th>Category</th><th>Batch / Expiry</th>
+                <th class="ta-c">Stock</th><th class="ta-r">Buy</th><th class="ta-r">Sell</th>
+                <th>Supplier</th><th>Status</th><th></th>
+              </tr>
+            </thead>
+            <tbody id="medicineBody"></tbody>
+          </table>
+
+          <div class="table-foot">
+            <p>Showing <b id="rowCount">0</b> of 1,240 medicines</p>
+            <div class="pager">
+              <button class="pager__btn" disabled>‹</button>
+              <button class="pager__btn is-active">1</button>
+              <button class="pager__btn">2</button>
+              <button class="pager__btn">3</button>
+              <button class="pager__btn">›</button>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ══════ POINT OF SALE ══════ -->
+      <section class="screen" id="screen-pos">
+        <div class="pos">
+          <div class="pos__catalog">
+            <div class="pos__catalog-head">
+              <label class="search search--grow">
+                <svg viewBox="0 0 24 24"><use href="#i-search"/></svg>
+                <input type="search" id="posSearch" placeholder="Scan barcode or search medicine…" />
+              </label>
+            </div>
+            <div class="chips" id="posChips">
+              <button class="chip-filter is-active">All</button>
+              <button class="chip-filter">Antibiotics</button>
+              <button class="chip-filter">Analgesics</button>
+              <button class="chip-filter">Antidiabetics</button>
+              <button class="chip-filter">Antimalarials</button>
+              <button class="chip-filter">Respiratory</button>
+              <button class="chip-filter">Vitamins</button>
+            </div>
+            <div class="product-grid" id="productGrid"></div>
+          </div>
+
+          <aside class="pos__cart">
+            <div class="pos__cart-head">
+              <div>
+                <h3>Current sale</h3>
+                <p>INV-2092 · Counter 1</p>
+              </div>
+              <button class="icon-btn icon-btn--sm" id="clearCart" title="Clear cart"><svg viewBox="0 0 24 24"><use href="#i-close"/></svg></button>
+            </div>
+
+            <label class="field field--tight">
+              <span>Customer</span>
+              <select class="select">
+                <option>Walk-in customer</option>
+                <option>Amina Yusuf</option>
+                <option>Mohamed Ali</option>
+                <option>Hodan Farah</option>
+              </select>
+            </label>
+
+            <div class="cart-items" id="cartItems"></div>
+
+            <div class="cart-summary">
+              <div class="cart-summary__row"><span>Subtotal</span><b id="sumSubtotal">$0.00</b></div>
+              <div class="cart-summary__row"><span>Discount (5%)</span><b id="sumDiscount">− $0.00</b></div>
+              <div class="cart-summary__row"><span>Tax (0%)</span><b>$0.00</b></div>
+              <div class="cart-summary__row cart-summary__row--total"><span>Total</span><b id="sumTotal">$0.00</b></div>
+            </div>
+
+            <p class="pos__pay-label">Payment method</p>
+            <div class="pay-methods" id="payMethods">
+              <button class="pay-method is-active"><svg viewBox="0 0 24 24"><use href="#i-cash"/></svg> Cash</button>
+              <button class="pay-method"><svg viewBox="0 0 24 24"><use href="#i-card"/></svg> Card</button>
+              <button class="pay-method"><svg viewBox="0 0 24 24"><use href="#i-phone"/></svg> EVC</button>
+            </div>
+
+            <button class="btn btn--primary btn--block btn--lg" id="completeSale">Complete sale · <span id="btnTotal">$0.00</span></button>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ══════ SUPPLIERS ══════ -->
+      <section class="screen" id="screen-suppliers">
+        <div class="grid grid--3">
+          <article class="card card--mini">
+            <p class="card--mini__label">Active suppliers</p>
+            <h2>12</h2>
+            <span class="trend trend--up"><svg viewBox="0 0 24 24"><use href="#i-up"/></svg> 2 added this quarter</span>
+          </article>
+          <article class="card card--mini">
+            <p class="card--mini__label">Payable balance</p>
+            <h2>$4,312.75</h2>
+            <span class="kpi__hint">3 invoices due this week</span>
+          </article>
+          <article class="card card--mini">
+            <p class="card--mini__label">Open purchase orders</p>
+            <h2>5</h2>
+            <span class="kpi__hint">2 awaiting delivery</span>
+          </article>
+        </div>
+
+        <article class="card">
+          <div class="card__head">
+            <div><h3>Supplier directory</h3><p>Wholesalers and distributors</p></div>
+            <div class="toolbar toolbar--bare">
+              <button class="btn btn--outline"><svg viewBox="0 0 24 24"><use href="#i-download"/></svg> Export</button>
+              <button class="btn btn--primary"><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg> Add supplier</button>
+            </div>
+          </div>
+          <table class="table">
+            <thead>
+              <tr><th>Supplier</th><th>Contact</th><th>Products</th><th>Last order</th><th class="ta-r">Balance</th><th>Status</th><th></th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><div class="cell-main"><span class="avatar avatar--sq">SM</span><div><b>Somali Medical Supply</b><small>Mogadishu · Bakara</small></div></div></td>
+                <td>+252 61 555 0182<br><small>sales@sms.so</small></td>
+                <td>418 SKUs</td><td>24 Dec 2026</td>
+                <td class="ta-r">$1,240.00</td>
+                <td><span class="badge badge--ok">Active</span></td>
+                <td class="ta-r"><button class="link-btn">Order</button></td>
+              </tr>
+              <tr>
+                <td><div class="cell-main"><span class="avatar avatar--sq avatar--blue">DN</span><div><b>Dahab Pharma Wholesale</b><small>Mogadishu · Hodan</small></div></div></td>
+                <td>+252 61 442 0917<br><small>orders@dahabpharma.so</small></td>
+                <td>262 SKUs</td><td>21 Dec 2026</td>
+                <td class="ta-r">$860.50</td>
+                <td><span class="badge badge--ok">Active</span></td>
+                <td class="ta-r"><button class="link-btn">Order</button></td>
+              </tr>
+              <tr>
+                <td><div class="cell-main"><span class="avatar avatar--sq avatar--violet">AN</span><div><b>Al-Nuur Pharmaceuticals</b><small>Hargeisa</small></div></div></td>
+                <td>+252 63 331 7740<br><small>info@alnuur.so</small></td>
+                <td>190 SKUs</td><td>12 Dec 2026</td>
+                <td class="ta-r">$2,212.25</td>
+                <td><span class="badge badge--warn">Invoice due</span></td>
+                <td class="ta-r"><button class="link-btn">Order</button></td>
+              </tr>
+              <tr>
+                <td><div class="cell-main"><span class="avatar avatar--sq avatar--amber">HM</span><div><b>Horn Medical Distributors</b><small>Bosaso</small></div></div></td>
+                <td>+252 61 909 2211<br><small>supply@hornmed.so</small></td>
+                <td>96 SKUs</td><td>02 Dec 2026</td>
+                <td class="ta-r">$0.00</td>
+                <td><span class="badge badge--muted">Inactive</span></td>
+                <td class="ta-r"><button class="link-btn">Order</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </article>
+      </section>
+
+      <!-- ══════ CUSTOMERS ══════ -->
+      <section class="screen" id="screen-customers">
+        <article class="card">
+          <div class="card__head">
+            <div><h3>Customers</h3><p>Regular and prescription patients</p></div>
+            <div class="toolbar toolbar--bare">
+              <label class="search"><svg viewBox="0 0 24 24"><use href="#i-search"/></svg><input type="search" placeholder="Search customer…" /></label>
+              <button class="btn btn--primary"><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg> Add customer</button>
+            </div>
+          </div>
+          <table class="table">
+            <thead><tr><th>Customer</th><th>Phone</th><th class="ta-c">Visits</th><th class="ta-r">Total spent</th><th>Last visit</th><th>Notes</th></tr></thead>
+            <tbody>
+              <tr><td><div class="cell-main"><span class="avatar avatar--sq">AY</span><div><b>Amina Yusuf</b><small>Customer #C-0148</small></div></div></td><td>+252 61 220 4411</td><td class="ta-c">14</td><td class="ta-r">$386.40</td><td>Today, 09:42</td><td><span class="chip chip--blue">Hypertension</span></td></tr>
+              <tr><td><div class="cell-main"><span class="avatar avatar--sq avatar--blue">MA</span><div><b>Mohamed Ali</b><small>Customer #C-0092</small></div></div></td><td>+252 61 774 9080</td><td class="ta-c">9</td><td class="ta-r">$254.10</td><td>Today, 09:05</td><td><span class="chip">Diabetes</span></td></tr>
+              <tr><td><div class="cell-main"><span class="avatar avatar--sq avatar--violet">HF</span><div><b>Hodan Farah</b><small>Customer #C-0213</small></div></div></td><td>+252 63 118 6622</td><td class="ta-c">6</td><td class="ta-r">$94.75</td><td>Yesterday</td><td><span class="chip">—</span></td></tr>
+              <tr><td><div class="cell-main"><span class="avatar avatar--sq avatar--amber">IA</span><div><b>Ismail Abdi</b><small>Customer #C-0305</small></div></div></td><td>+252 61 660 3378</td><td class="ta-c">4</td><td class="ta-r">$68.20</td><td>26 Dec 2026</td><td><span class="chip chip--blue">Asthma</span></td></tr>
+              <tr><td><div class="cell-main"><span class="avatar avatar--sq">SN</span><div><b>Sahra Nur</b><small>Customer #C-0321</small></div></div></td><td>+252 61 505 1129</td><td class="ta-c">3</td><td class="ta-r">$41.00</td><td>24 Dec 2026</td><td><span class="chip">—</span></td></tr>
+            </tbody>
+          </table>
+        </article>
+      </section>
+
+      <!-- ══════ REPORTS ══════ -->
+      <section class="screen" id="screen-reports">
+        <article class="card report-hero">
+          <div>
+            <h3>Sales report</h3>
+            <p>01 – 29 December 2026 · generated by Abdi Hassan</p>
+          </div>
+          <div class="toolbar toolbar--bare">
+            <div class="segmented"><button>Today</button><button class="is-active">This month</button><button>Quarter</button></div>
+            <button class="btn btn--outline"><svg viewBox="0 0 24 24"><use href="#i-download"/></svg> PDF</button>
+            <button class="btn btn--outline"><svg viewBox="0 0 24 24"><use href="#i-download"/></svg> Excel</button>
+          </div>
+        </article>
+
+        <div class="grid grid--3">
+          <article class="card card--mini">
+            <p class="card--mini__label">Gross revenue</p>
+            <h2>$38,420.60</h2>
+            <span class="trend trend--up"><svg viewBox="0 0 24 24"><use href="#i-up"/></svg> 8.6% vs last month</span>
+          </article>
+          <article class="card card--mini">
+            <p class="card--mini__label">Gross profit</p>
+            <h2>$12,908.20</h2>
+            <span class="kpi__hint">33.6% margin</span>
+          </article>
+          <article class="card card--mini">
+            <p class="card--mini__label">Average basket</p>
+            <h2>$14.86</h2>
+            <span class="kpi__hint">2,586 transactions</span>
+          </article>
+        </div>
+
+        <div class="grid grid--2-1">
+          <article class="card">
+            <div class="card__head"><div><h3>Monthly revenue</h3><p>Jan – Dec 2026</p></div></div>
+            <div class="chart chart--tall">
+              <svg viewBox="0 0 620 240" preserveAspectRatio="none" id="monthlyChart" class="chart__svg"></svg>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card__head"><div><h3>Sales by category</h3><p>Share of revenue</p></div></div>
+            <div class="donut-wrap donut-wrap--tight">
+              <svg viewBox="0 0 140 140" class="donut" id="categoryDonut"></svg>
+              <div class="donut__center"><strong>100%</strong><span>Revenue</span></div>
+            </div>
+            <ul class="legend-list legend-list--tight">
+              <li><i class="dot dot--teal"></i> Antibiotics <b>32%</b></li>
+              <li><i class="dot dot--blue"></i> Analgesics <b>26%</b></li>
+              <li><i class="dot dot--violet"></i> Antidiabetics <b>21%</b></li>
+              <li><i class="dot dot--amber"></i> Others <b>21%</b></li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="grid grid--3-2">
+          <article class="card">
+            <div class="card__head"><div><h3>Top selling medicines</h3><p>Units sold this month</p></div></div>
+            <table class="table table--compact">
+              <thead><tr><th>#</th><th>Medicine</th><th class="ta-c">Units</th><th class="ta-r">Revenue</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td><b>Paracetamol 500mg</b></td><td class="ta-c">412</td><td class="ta-r">$824.00</td></tr>
+                <tr><td>2</td><td><b>Amoxicillin 500mg</b></td><td class="ta-c">268</td><td class="ta-r">$1,206.00</td></tr>
+                <tr><td>3</td><td><b>Metformin 850mg</b></td><td class="ta-c">204</td><td class="ta-r">$918.00</td></tr>
+                <tr><td>4</td><td><b>Artemether/Lumefantrine</b></td><td class="ta-c">186</td><td class="ta-r">$1,302.00</td></tr>
+                <tr><td>5</td><td><b>Vitamin C 1000mg</b></td><td class="ta-c">154</td><td class="ta-r">$462.00</td></tr>
+              </tbody>
+            </table>
+          </article>
+
+          <article class="card">
+            <div class="card__head"><div><h3>Expiry watchlist</h3><p>Next 90 days</p></div><span class="badge badge--warn">4</span></div>
+            <ul class="alert-list">
+              <li><span class="alert-list__name">Ceftriaxone 1g</span><span class="alert-list__meta">Batch CR-8821 · 40 vials</span><span class="badge badge--danger">14 Jan</span></li>
+              <li><span class="alert-list__name">Insulin Glargine</span><span class="alert-list__meta">Batch IG-3310 · 4 vials</span><span class="badge badge--warn">02 Feb</span></li>
+              <li><span class="alert-list__name">Diclofenac Gel</span><span class="alert-list__meta">Batch DG-1180 · 26 tubes</span><span class="badge badge--warn">21 Feb</span></li>
+              <li><span class="alert-list__name">Salbutamol Inhaler</span><span class="alert-list__meta">Batch SB-2204 · 8 units</span><span class="badge badge--warn">11 Mar</span></li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- ══════ SETTINGS ══════ -->
+      <section class="screen" id="screen-settings">
+        <div class="grid grid--2-1">
+          <article class="card">
+            <div class="card__head"><div><h3>Pharmacy profile</h3><p>Details printed on invoices</p></div></div>
+            <div class="form-grid">
+              <label class="field"><span>Pharmacy name</span><input value="PharmaCare Pharmacy" /></label>
+              <label class="field"><span>Phone</span><input value="+252 61 000 1122" /></label>
+              <label class="field"><span>Address</span><input value="Makka Al Mukarama Rd, Mogadishu" /></label>
+              <label class="field"><span>Licence number</span><input value="PH-MOG-2026-0142" /></label>
+            </div>
+            <div class="card__actions"><button class="btn btn--primary">Save changes</button><button class="btn btn--ghost">Cancel</button></div>
+          </article>
+
+          <article class="card">
+            <div class="card__head"><div><h3>Preferences</h3><p>System behaviour</p></div></div>
+            <ul class="pref-list">
+              <li><div><b>Low stock alerts</b><small>Notify when quantity hits reorder level</small></div><label class="switch"><input type="checkbox" checked /><span></span></label></li>
+              <li><div><b>Expiry reminders</b><small>Warn 90 days before a batch expires</small></div><label class="switch"><input type="checkbox" checked /><span></span></label></li>
+              <li><div><b>Print receipt automatically</b><small>After each completed sale</small></div><label class="switch"><input type="checkbox" /><span></span></label></li>
+              <li><div><b>Require customer for credit</b><small>On unpaid invoices</small></div><label class="switch"><input type="checkbox" checked /><span></span></label></li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════ ADD MEDICINE MODAL ══════════════════════ -->
+<div class="modal is-hidden" id="addMedicineModal">
+  <div class="modal__panel">
+    <div class="modal__head">
+      <div><h3>Add medicine</h3><p>New batch will appear in inventory</p></div>
+      <button class="icon-btn icon-btn--sm" data-close-modal><svg viewBox="0 0 24 24"><use href="#i-close"/></svg></button>
+    </div>
+    <form class="form-grid" id="medicineForm">
+      <label class="field field--full"><span>Medicine name</span><input required placeholder="e.g. Azithromycin 250mg" name="name" /></label>
+      <label class="field"><span>Category</span>
+        <select class="select" name="category">
+          <option>Antibiotics</option><option>Analgesics</option><option>Antidiabetics</option>
+          <option>Antimalarials</option><option>Respiratory</option><option>Vitamins</option>
+        </select>
+      </label>
+      <label class="field"><span>Supplier</span>
+        <select class="select" name="supplier">
+          <option>Somali Medical Supply</option><option>Dahab Pharma Wholesale</option>
+          <option>Al-Nuur Pharmaceuticals</option><option>Horn Medical Distributors</option>
+        </select>
+      </label>
+      <label class="field"><span>Batch no.</span><input required placeholder="e.g. AZ-4471" name="batch" /></label>
+      <label class="field"><span>Expiry date</span><input type="date" required value="2027-12-31" name="expiry" /></label>
+      <label class="field"><span>Quantity</span><input type="number" min="0" value="100" name="qty" /></label>
+      <label class="field"><span>Reorder level</span><input type="number" min="0" value="20" name="reorder" /></label>
+      <label class="field"><span>Buy price ($)</span><input type="number" step="0.01" value="2.40" name="buy" /></label>
+      <label class="field"><span>Sell price ($)</span><input type="number" step="0.01" value="4.10" name="sell" /></label>
+    </form>
+    <div class="modal__foot">
+      <button class="btn btn--ghost" data-close-modal>Cancel</button>
+      <button class="btn btn--primary" id="saveMedicine">Save medicine</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════ RECEIPT MODAL ══════════════════════ -->
+<div class="modal is-hidden" id="receiptModal">
+  <div class="modal__panel modal__panel--receipt">
+    <div class="receipt" id="receiptBody"></div>
+    <div class="modal__foot modal__foot--center">
+      <button class="btn btn--ghost" data-close-modal><svg viewBox="0 0 24 24"><use href="#i-print"/></svg> Print</button>
+      <button class="btn btn--primary" data-close-modal id="newSaleBtn">Start new sale</button>
+    </div>
+  </div>
+</div>
+
+<div class="toasts" id="toasts"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
