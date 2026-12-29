@@ -5,12 +5,32 @@ System** course project. It is a complete visual specification of the applicatio
 screen, component, colour, spacing rule and interaction the finished C# WinForms app
 should reproduce.
 
-**Theme:** teal & blue medical · **Screens:** 7 · **Format:** HTML / CSS / vanilla JS
-(no build step, no dependencies, no internet required)
+**Theme:** teal & blue medical · **Screens:** 10 · **Format:** PNG screenshots (3200 × 2000),
+a printable PDF, plus an interactive HTML version
+
+> **Looking for the pictures?** All screens are rendered as images in [`Screens/`](Screens)
+> and collected in **`Pharmacy-Management-System-Design.pdf`** — no code needed to view them.
 
 ---
 
-## ▶ How to open the design
+## ▶ The screens (photos)
+
+| File | Screen |
+| :--- | :--- |
+| `Screens/01-login.png` | Login — split brand panel + sign-in card |
+| `Screens/02-dashboard.png` | Dashboard — KPIs, revenue chart, stock health, recent sales |
+| `Screens/03-medicines.png` | Medicines inventory — filters + full stock table |
+| `Screens/04-add-medicine.png` | Add-medicine dialog over inventory |
+| `Screens/05-point-of-sale.png` | Point of sale — product grid + live cart |
+| `Screens/06-receipt.png` | Completed-sale receipt dialog |
+| `Screens/07-suppliers.png` | Supplier directory |
+| `Screens/08-customers.png` | Customer list |
+| `Screens/09-reports.png` | Reports — monthly revenue, category split, top sellers, expiry |
+| `Screens/10-settings.png` | Settings — pharmacy profile, preferences, users & access |
+
+One file with all ten pages: **`Pharmacy-Management-System-Design.pdf`**.
+
+## ▶ How to open the interactive version
 
 **Option A — live preview (easiest)**
 A static server is already running from this folder:
@@ -126,8 +146,11 @@ ExpiryDate, Quantity, ReorderLevel, BuyPrice, SellPrice, SupplierId`.
 
 ```
 Pharmacy Management System/
-├── README.md        ← this document (design spec)
-└── Design/
+├── README.md                              ← design spec (this document)
+├── Pharmacy-Management-System-Design.pdf  ← all 10 screens, printable
+├── Screens/                               ← PNG screenshots, 3200 × 2000
+│   ├── 01-login.png … 10-settings.png
+└── Design/                                ← interactive prototype
     ├── index.html   ← all screens + icon sprite
     ├── styles.css   ← design tokens & components
     └── app.js       ← demo data, routing, charts, POS, dialogs
